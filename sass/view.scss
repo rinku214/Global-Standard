@@ -1,0 +1,159 @@
+@use "color";
+@use "breakpoints";
+@use "sass:map";
+
+$breakpoints: (
+  sp: "screen and (max-width: 767px)",
+  tb: "screen and (min-width: 768px) and (max-width: 1024px)",
+  pc: "screen and (min-width: 1025px)",
+);
+
+@mixin mq($breakpoint: pc) {
+  @media #{map.get($breakpoints, $breakpoint)} {
+    @content;
+  }
+}
+
+$main_font-weight: 400;
+$main_font-size: 16px;
+$main_font-color: color.$text_Black;
+$main_font-family-ja: "Noto Sans JP";
+$main_font-family-en: "Fira Sans";
+
+//text white
+.viewW {
+  text-align: right;
+
+  @include mq("pc") {
+    position: absolute;
+    top: 65px; //仮
+    right: 0;
+    margin-right: 90px;
+  }
+
+  &_text {
+    color: color.$text_White;
+    font-family: $main_font-family-en;
+    font-size: 20px;
+    font-weight: 500;
+    font-style: italic;
+    margin-top: -3px;
+
+    @include mq("pc") {
+      font-size: 32px;
+      margin-top: -4px;
+    }
+  }
+
+  &_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+
+    @include mq("pc") {
+      gap: 19px;
+    }
+
+    &:hover {
+      .line-mainW {
+        transform: scaleX(1.59);
+      }
+
+      .line-slashW {
+        transform: scaleX(1.59);
+      }
+    }
+  }
+
+  &_svg {
+    overflow: visible;
+
+    .line-mainW {
+      transform-origin: left center;
+      transition: transform 0.3s ease;
+    }
+
+    .line-circleW {
+      transition: transform 0.3s ease;
+      transform: translate(-17.5px, -11px) scale(1.17);
+
+      @include mq("pc") {
+        transform: translate(1px, -5px);
+      }
+    }
+
+    .line-slashW {
+      transition: transform 0.3s ease;
+    }
+  }
+}
+
+//text blue
+.viewB {
+  display: flex;
+  justify-content: flex-end;
+
+  @include mq("pc") {
+    position: absolute;
+    top: 65px;
+    right: 90px;
+  }
+
+  &_text {
+    color: color.$main_Blue;
+    font-family: $main_font-family-en;
+    font-size: 20px;
+    font-weight: 500;
+    font-style: italic;
+
+    @include mq("pc") {
+      font-size: 32px;
+      margin-top: -6px;
+    }
+  }
+
+  &_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+
+    @include mq("pc") {
+      gap: 20px;
+    }
+
+    // ホバー時の動き
+    &:hover {
+      .line-mainB {
+        transform: scaleX(2);
+      }
+
+      .line-slashB {
+        transform: scaleX(1.97);
+      }
+    }
+  }
+
+  &_svg {
+    overflow: visible; // 念のためはみ出しを許可
+    width: 83.5px;
+    height: auto;
+
+    @include mq("pc") {
+      width: 100px;
+    }
+
+    .line-mainB {
+      transform-origin: left center;
+      transition: transform 0.3s ease;
+    }
+
+    .line-circleB {
+      transition: transform 0.3s ease;
+    }
+
+    .line-slashB {
+      transition: transform 0.3s ease;
+    }
+  }
+}

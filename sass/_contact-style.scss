@@ -1,0 +1,350 @@
+@use "color";
+@use "breakpoints";
+@use "sass:map";
+
+$breakpoints: (
+  sp: "screen and (max-width: 767px)",
+  tb: "screen and (min-width: 768px) and (max-width: 11156px)",
+  pc: "screen and (min-width: 1157px)",
+);
+
+@mixin mq($breakpoint: pc) {
+  @media #{map.get($breakpoints, $breakpoint)} {
+    @content;
+  }
+}
+
+$main_font-weight: 400;
+$main_font-size: 16px;
+$main_font-color: color.$text_Black;
+$main_font-family-ja: "Noto Sans JP";
+$main_font-family-en: "Fira Sans";
+
+.contact_fv {
+  background: url(../img/contact-bg-sp.png) no-repeat center / cover;
+  height: 310px;
+  position: relative;
+  z-index: -1;
+  padding-top: 60px;
+
+  @include mq("pc") {
+    background: url(../img/contact-bg.png) no-repeat center / cover;
+    padding-top: 100px;
+    height: 350px;
+  }
+
+  &-inner {
+    padding-top: 93px;
+
+    @include mq("pc") {
+      padding-top: 73.5px;
+      padding-left: 220px !important;
+    }
+  }
+
+  &-bg {
+    display: none;
+
+    @include mq("pc") {
+      display: block;
+      position: absolute;
+      top: 100px;
+      left: 0;
+      max-width: 365.654px;
+      z-index: -1;
+    }
+
+    &-sp {
+      position: absolute;
+      top: 60px;
+      left: 0;
+      max-width: 165.654px;
+      z-index: -1;
+
+      @include mq("pc") {
+        display: none;
+      }
+    }
+  }
+
+  &-title {
+    &-main {
+      color: color.$main_Blue;
+      background: color.$text_White;
+      font-size: 32px;
+      font-weight: 500;
+      font-style: italic;
+      max-width: 128px;
+      font-family: $main_font-family-en;
+
+      @include mq("pc") {
+        font-size: 60px;
+        max-width: 240px;
+      }
+    }
+
+    &-sub {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      max-height: 19px;
+      max-width: 96px;
+      color: color.$main_Blue;
+      background: color.$text_White;
+
+      @include mq("pc") {
+        margin-top: 8px;
+        font-size: 20px;
+        max-width: 120px;
+        max-height: 24px;
+      }
+    }
+  }
+}
+
+.contact_text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  margin-top: 61px;
+  padding-right: 20px;
+  padding-left: 20px;
+  margin-bottom: 60px;
+  text-align: left;
+  max-width: 687px;
+  margin-left: auto;
+  margin-right: auto;
+
+  @include mq("pc") {
+    margin-top: 70px;
+    margin-bottom: 80px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+.contact_forms {
+  margin-bottom: 100px;
+
+  @include mq("pc") {
+    max-width: calc(687px + 90px * 2);
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 160px;
+  }
+}
+
+.contact_form {
+  &__title {
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 38px;
+
+    @include mq("pc") {
+      margin-bottom: 58px;
+    }
+  }
+
+  &__fields {
+  }
+
+  &__field input::placeholder {
+    font-size: 14px;
+    font-weight: 500;
+    color: #ddd;
+  }
+
+  &__item input,
+  &__item textarea,
+  &__item select {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    background: color.$text_White;
+    width: 100%;
+    min-height: 44px;
+    padding: 5px 14px 8px 13px;
+
+    @include mq("pc") {
+      font-size: 17px;
+      padding: 2px 16.5px 8px;
+    }
+  }
+
+  &__item textarea {
+    max-height: 139px;
+    padding: 9px 14px 8px 13px;
+
+    @include mq("pc") {
+      max-height: 240px;
+      padding: 7.5px 13.5px;
+    }
+  }
+
+  &__item {
+    position: relative;
+
+    & + & {
+      margin-top: 20px;
+
+      @include mq("pc") {
+        margin-top: 41px;
+      }
+
+      .contact_form__field--head {
+        margin-bottom: 5px;
+
+        @include mq("pc") {
+          margin-bottom: 11px;
+        }
+      }
+    }
+
+    &--arrow {
+      &::after {
+        content: "";
+        position: absolute;
+        top: 43.6px;
+        right: 14px;
+
+        width: 12px;
+        height: 8px;
+        background-image: url(../img/contact_form__arrow.png);
+        background-repeat: no-repeat;
+        background-size: contain;
+
+        pointer-events: none; /* これ超重要 */
+
+        @include mq("pc") {
+          top: 55.6px;
+          right: 16.5px;
+        }
+      }
+    }
+  }
+
+  &__button {
+    text-align: center;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+    margin-right: auto;
+    margin-left: auto;
+    max-width: 295px;
+    min-height: 65px;
+    width: 100%;
+    height: 100%;
+    border: 1px solid color.$main_Blue;
+    background: color.$text_White;
+    font-size: 14px;
+    font-weight: 500;
+    color: color.$main_Blue;
+
+    @include mq("pc") {
+      padding: 22px 0 24px;
+      font-size: 16px;
+    }
+  }
+
+  &__field {
+    max-height: 69px;
+
+    &--head {
+      margin-bottom: 8px;
+
+      @include mq("pc") {
+        margin-bottom: 11px;
+      }
+    }
+
+    &--head p {
+      display: flex;
+      gap: 4px;
+
+      @include mq("pc") {
+        gap: 4.6px;
+      }
+    }
+
+    &--label {
+      font-size: 14px;
+      font-weight: 700;
+
+      @include mq("pc") {
+        font-size: 18px;
+      }
+    }
+
+    &--tag {
+      background: color.$accent_magenta;
+      color: color.$text_White;
+      min-width: 36px;
+      max-height: 17px;
+      padding: 1px 8px;
+      align-items: center;
+      display: flex;
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 2px;
+
+      @include mq("pc") {
+        font-size: 12px;
+        max-width: 40px;
+        max-height: 20px;
+        margin-top: 4px;
+      }
+    }
+
+    &--flex-start {
+    }
+
+    &--item {
+    }
+  }
+}
+
+.contact_form__privacy {
+  margin-top: 134px;
+  margin-bottom: 39px;
+  text-align: center;
+
+  @include mq("pc") {
+    margin-top: 245px;
+  }
+}
+
+.form_privacy {
+  &__check {
+  }
+
+  &__text {
+  }
+}
+
+.wpcf7-form-control {
+  width: 100%;
+}
+
+.wpcf7-form-control::placeholder {
+  color: #ddd;
+}
+
+select:invalid {
+  color: #ddd;
+}
+
+select:valid {
+  color: color.$text_Black;
+}
+
+select {
+  -webkit-appearance: none; /* Chrome / Safari */
+  -moz-appearance: none; /* Firefox */
+  appearance: none; /* 標準 */
+}

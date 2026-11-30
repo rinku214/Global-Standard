@@ -1,0 +1,160 @@
+.viewW {
+  text-align: right;
+}
+@media screen and (min-width: 1025px) {
+  .viewW {
+    position: absolute;
+    top: 65px;
+    right: 0;
+    margin-right: 90px;
+  }
+}
+.viewW_text {
+  color: #fff;
+  font-family: "Fira Sans";
+  font-size: 20px;
+  font-weight: 500;
+  font-style: italic;
+  margin-top: -3px;
+}
+@media screen and (min-width: 1025px) {
+  .viewW_text {
+    font-size: 32px;
+    margin-top: -4px;
+  }
+}
+.viewW_link {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 13px;
+}
+@media screen and (min-width: 1025px) {
+  .viewW_link {
+    gap: 19px;
+  }
+}
+.viewW_link:hover .line-mainW {
+  -webkit-transform: scaleX(1.59);
+          transform: scaleX(1.59);
+}
+.viewW_link:hover .line-slashW {
+  -webkit-transform: scaleX(1.59);
+          transform: scaleX(1.59);
+}
+.viewW_svg {
+  overflow: visible;
+}
+.viewW_svg .line-mainW {
+  -webkit-transform-origin: left center;
+          transform-origin: left center;
+  -webkit-transition: -webkit-transform 0.3s ease;
+  transition: -webkit-transform 0.3s ease;
+  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, -webkit-transform 0.3s ease;
+}
+.viewW_svg .line-circleW {
+  -webkit-transition: -webkit-transform 0.3s ease;
+  transition: -webkit-transform 0.3s ease;
+  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, -webkit-transform 0.3s ease;
+  -webkit-transform: translate(-17.5px, -11px) scale(1.17);
+          transform: translate(-17.5px, -11px) scale(1.17);
+}
+@media screen and (min-width: 1025px) {
+  .viewW_svg .line-circleW {
+    -webkit-transform: translate(1px, -5px);
+            transform: translate(1px, -5px);
+  }
+}
+.viewW_svg .line-slashW {
+  -webkit-transition: -webkit-transform 0.3s ease;
+  transition: -webkit-transform 0.3s ease;
+  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, -webkit-transform 0.3s ease;
+}
+
+.viewB {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+}
+@media screen and (min-width: 1025px) {
+  .viewB {
+    position: absolute;
+    top: 65px;
+    right: 90px;
+  }
+}
+.viewB_text {
+  color: #023e78;
+  font-family: "Fira Sans";
+  font-size: 20px;
+  font-weight: 500;
+  font-style: italic;
+}
+@media screen and (min-width: 1025px) {
+  .viewB_text {
+    font-size: 32px;
+    margin-top: -6px;
+  }
+}
+.viewB_link {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 15px;
+  text-decoration: none;
+}
+@media screen and (min-width: 1025px) {
+  .viewB_link {
+    gap: 20px;
+  }
+}
+.viewB_link:hover .line-mainB {
+  -webkit-transform: scaleX(2);
+          transform: scaleX(2);
+}
+.viewB_link:hover .line-slashB {
+  -webkit-transform: scaleX(1.97);
+          transform: scaleX(1.97);
+}
+.viewB_svg {
+  overflow: visible;
+  width: 83.5px;
+  height: auto;
+}
+@media screen and (min-width: 1025px) {
+  .viewB_svg {
+    width: 100px;
+  }
+}
+.viewB_svg .line-mainB {
+  -webkit-transform-origin: left center;
+          transform-origin: left center;
+  -webkit-transition: -webkit-transform 0.3s ease;
+  transition: -webkit-transform 0.3s ease;
+  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, -webkit-transform 0.3s ease;
+}
+.viewB_svg .line-circleB {
+  -webkit-transition: -webkit-transform 0.3s ease;
+  transition: -webkit-transform 0.3s ease;
+  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, -webkit-transform 0.3s ease;
+}
+.viewB_svg .line-slashB {
+  -webkit-transition: -webkit-transform 0.3s ease;
+  transition: -webkit-transform 0.3s ease;
+  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, -webkit-transform 0.3s ease;
+}

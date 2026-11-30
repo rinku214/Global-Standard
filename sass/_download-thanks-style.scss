@@ -1,0 +1,103 @@
+@use "color";
+@use "breakpoints";
+@use "sass:map";
+
+$breakpoints: (
+  sp: "screen and (max-width: 767px)",
+  tb: "screen and (min-width: 768px) and (max-width: 11156px)",
+  pc: "screen and (min-width: 1157px)",
+);
+
+@mixin mq($breakpoint: pc) {
+  @media #{map.get($breakpoints, $breakpoint)} {
+    @content;
+  }
+}
+
+$main_font-weight: 400;
+$main_font-size: 16px;
+$main_font-color: color.$text_Black;
+$main_font-family-ja: "Noto Sans JP";
+$main_font-family-en: "Fira Sans";
+
+.download-thanks_contents {
+  @include mq("pc") {
+    padding: 70px 90px 157px;
+  }
+}
+
+.thanks_contents__text {
+  padding-right: 20px;
+  padding-left: 20px;
+
+  @include mq("pc") {
+    padding-right: 0px;
+    padding-left: 0px;
+  }
+}
+
+.thanks_content {
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  border-radius: 12px;
+  background: color.$main_white;
+  max-width: 335px;
+  width: 100%;
+  height: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 98px;
+
+  @include mq("pc") {
+    max-width: 550px;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 42px 40px 40px;
+    gap: 38px;
+    margin-bottom: 0;
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 40px;
+
+    @include mq("pc") {
+      font-size: 32px;
+      line-height: 46px;
+    }
+  }
+
+  &__texts {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    font-size: 14px;
+    font-weight: 500;
+
+    @include mq("pc") {
+      gap: 9px;
+    }
+  }
+
+  &__text--top {
+    line-height: 24px;
+  }
+
+  &__text--center {
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-underline-position: from-font;
+    color: color.$main_Blue;
+  }
+
+  &__text--bottom {
+    line-height: 28px;
+
+    @include mq("pc") {
+      margin-top: 4px;
+    }
+  }
+}
