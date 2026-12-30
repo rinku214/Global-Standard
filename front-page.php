@@ -79,7 +79,7 @@
         position: absolute;
         top: -20px;
         right: -1px;
-        background: #3d2817;
+        background: #fff;
         border: 1px solid #000;
         font-size: 20px;
         width: 20px;
